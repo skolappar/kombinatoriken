@@ -215,6 +215,9 @@
   function prova() {
     var axlar = D.axlar(S.niva);
     var nyckel = axlar.map(function (a) { return S.val[a]; }).join("|");
+    var val = S.val;
+    S.val = {};          // nästa glass börjar från början: ett tryck på en smak gör inte en glass av sig själv
+    setTimeout(markeraVal, 350);
     if (S.hittade.indexOf(nyckel) !== -1) {
       els.fblad.hidden = false;
       els.fblad.textContent = D.DUBBEL_TEXT;
@@ -228,7 +231,7 @@
     var d = document.createElement("div");
     d.className = "glass-mini ny";
     d.dataset.nyckel = nyckel;
-    d.innerHTML = glassSVG(S.val.smak, S.val.strut, S.val.strossel);
+    d.innerHTML = glassSVG(val.smak, val.strut, val.strossel);
     els.bricka.appendChild(d);
     ritaHud();
   }
